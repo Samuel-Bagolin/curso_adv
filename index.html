@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdvEasy | Curso de Vendas para Advogados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Cores extraídas da logo da AdvEasy */
+            --primary: #14213D; /* Azul escuro - confiança */
+            --secondary: #FCA311; /* Laranja - destaque */
+            --accent: #2A9D8F; /* Verde água - equilíbrio */
+            --light: #E5E5E5; /* Cinza claro */
+            --dark: #0A0A0A; /* Preto suave */
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --error: #E63946;
+            
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            background-color: var(--secondary);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .progress-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            min-width: 300px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--secondary);
+            border-radius: 5px;
+            width: 0%;
+            transition: var(--transition);
+        }
+
+        /* Layout principal */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Painel de módulos */
+        .modules-panel {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+        }
+
+        .panel-header h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .modules-list {
+            padding: 1.5rem;
+        }
+
+        .module {
+            border: 1px solid var(--light);
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .module.current {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(252, 163, 17, 0.2);
+        }
+
+        .module.completed {
+            border-color: var(--success);
+            opacity: 0.9;
+        }
+
+        .module-header {
+            padding: 1.2rem;
+            background-color: rgba(20, 33, 61, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .module-header h3 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .module-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .module-status {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .status-not-started {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .status-completed {
+            background-color: var(--success);
+            color: var(--white);
+        }
+
+        .status-current {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .module-content {
+            padding: 0 1.2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .module-content.expanded {
+            max-height: 1000px;
+            padding-bottom: 1.2rem;
+        }
+
+        .module-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Conteúdo da Aula */
+        .lesson-content {
+            display: none;
+            background-color: rgba(20, 33, 61, 0.02);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .lesson-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .lesson-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(20, 33, 61, 0.1);
+        }
+
+        .lesson-text {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-text p {
+            margin-bottom: 1rem;
+        }
+
+        .lesson-tips {
+            background-color: rgba(252, 163, 17, 0.1);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .lesson-tips h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #e5940f;
+        }
+
+        .btn-primary:disabled {
+            background-color: #ccc;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #0d1a30;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Lista de aulas */
+        .lessons-list {
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson {
+            border: 1px solid var(--light);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .lesson:hover {
+            border-color: var(--accent);
+        }
+
+        .lesson.completed {
+            border-color: var(--success);
+            background-color: rgba(76, 175, 80, 0.05);
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .lesson-header h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lesson-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .lesson.completed .lesson-check {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .lesson-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lesson-completed {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .lesson-description {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* Painel lateral */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: rgba(20, 33, 61, 0.05);
+            border-radius: var(--radius);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Questionário */
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .quiz-question:last-child {
+            border-bottom: none;
+        }
+
+        .quiz-question h4 {
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 0.9rem;
+            border: 1px solid var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(20, 33, 61, 0.03);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(20, 33, 61, 0.05);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--error);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            color: var(--success);
+        }
+
+        .quiz-feedback.incorrect {
+            color: var(--error);
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Mensagem de conclusão */
+        .completion-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .completion-message.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .message-content {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.5s ease;
+        }
+
+        .completion-message.show .message-content {
+            transform: translateY(0);
+        }
+
+        .message-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--success);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .progress-container {
+                width: 100%;
+            }
+            
+            .module-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            
+            .module-header h3 {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lesson-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .lesson-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        /* Animações */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-10px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com progresso -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <div class="logo-text">
+                    <h1>AdvEasy</h1>
+                    <p>Vendas para Advogados</p>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>Progresso do Curso</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="completed-count">0 de 12 aulas concluídas</span>
+                    <span id="current-module">Módulo 1</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <!-- Painel de Módulos -->
+            <section class="modules-panel">
+                <div class="panel-header">
+                    <h2>Módulos</h2>
+                </div>
+                
+                <div class="modules-list" id="modules-list">
+                    <!-- Módulos serão inseridos via JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Painel Lateral -->
+            <aside class="sidebar">
+                <div class="card">
+                    <h3>Seu Progresso</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-modules">0/4</div>
+                            <div class="stat-label">Módulos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-lessons">0/12</div>
+                            <div class="stat-label">Aulas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-quizzes">0%</div>
+                            <div class="stat-label">Questionários</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-time">0h</div>
+                            <div class="stat-label">Tempo estimado</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Questionário -->
+                <div class="card quiz-container" id="quiz-container">
+                    <h3 id="quiz-title">Questionário do Módulo</h3>
+                    <div id="quiz-questions">
+                        <!-- Perguntas serão inseridas via JavaScript -->
+                    </div>
+                    <div class="quiz-actions" id="quiz-actions">
+                        <button class="btn btn-secondary" id="submit-quiz">Enviar Respostas</button>
+                        <button class="btn btn-primary" id="retry-quiz" style="display: none;">Tentar Novamente</button>
+                    </div>
+                    <div class="quiz-result" id="quiz-result">
+                        <div class="result-score" id="quiz-score">0%</div>
+                        <div class="result-message" id="quiz-message"></div>
+                        <button class="btn btn-primary" id="close-quiz">Continuar Curso</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Sobre o Curso</h3>
+                    <p>Este curso foi desenvolvido especificamente para advogados que desejam dominar técnicas de vendas jurídicas, aumentar sua carteira de clientes e converter mais oportunidades em casos concretos.</p>
+                    <p style="margin-top: 1rem;"><strong>Dica:</strong> Complete todas as aulas e questionários para desbloquear o certificado de conclusão.</p>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Mensagem de Conclusão do Curso -->
+    <div class="completion-message" id="completion-message">
+        <div class="message-content">
+            <div class="message-icon">✓</div>
+            <h2>Parabéns!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Você completou o Curso de Vendas para Advogados com sucesso!</p>
+            <p style="margin-bottom: 1.5rem;">Agora você domina técnicas avançadas de vendas jurídicas que vão transformar sua prática profissional e aumentar significativamente sua conversão de clientes.</p>
+            <p style="font-style: italic; color: var(--primary);">"O advogado que domina as vendas jurídicas não apenas vence causas, mas conquista clientes para a vida toda."</p>
+            <button class="btn btn-primary" id="close-message" style="margin-top: 1.5rem;">Continuar</button>
+        </div>
+    </div>
+
+    <script>
+        // Conteúdo detalhado das aulas
+        const lessonsContent = {
+            1: {
+                title: "Por que Advogados Precisam Vender",
+                content: `
+                    <h3>Por que Advogados Precisam Dominar as Vendas</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Muitos advogados acreditam que "vender" é algo antiético ou que diminui sua autoridade profissional. Esta é uma das maiores barreiras para o crescimento de um escritório de advocacia.</p>
+                        
+                        <p><strong>Vendas éticas no direito</strong> não são sobre manipulação ou persuasão agressiva. São sobre:</p>
+                        
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Comunicar claramente o valor dos seus serviços</li>
+                            <li>Entender as verdadeiras necessidades do cliente</li>
+                            <li>Oferecer soluções adequadas para problemas reais</li>
+                            <li>Construir relacionamentos de confiança a longo prazo</li>
+                        </ul>
+                        
+                        <p>O advogado que domina as vendas jurídicas consegue:</p>
+                        
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Aumentar sua carteira de clientes consistentemente</li>
+                            <li>Converter mais consultas iniciais em casos concretos</li>
+                            <li>Justificar honorários com base no valor entregue, não apenas no tempo gasto</li>
+                            <li>Criar uma prática jurídica sustentável e próspera</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>💡 Dica Prática</h4>
+                        <p>Pense em "vendas" como "educação do cliente". Seu papel é educar o cliente potencial sobre como você pode ajudá-lo a resolver seu problema jurídico. Quando o cliente entende o valor, a decisão de contratar se torna natural.</p>
+                    </div>
+                `
+            },
+            2: {
+                title: "Mitos sobre Vendas no Direito",
+                content: `
+                    <h3>Desconstruindo Mitos sobre Vendas no Contexto Jurídico</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Vamos desconstruir os principais mitos que impedem advogados de vender com eficácia:</p>
+                        
+                        <p><strong>Mito 1: "Vender é antiético para advogados"</strong></p>
+                        <p>Vender serviços jurídicos de forma ética não apenas é permitido, como é necessário. O Código de Ética da OAB regula a publicidade, mas não proíbe a captação de clientes. O segredo está na abordagem: focar em educar e ajudar, não em pressionar.</p>
+                        
+                        <p><strong>Mito 2: "Bom trabalho fala por si mesmo"</strong></p>
+                        <p>Em um mercado competitivo, excelência técnica é apenas o básico. Clientes precisam saber que você existe, entender como você pode ajudá-los e confiar em sua capacidade. Marketing e vendas são como você comunica seu valor.</p>
+                        
+                        <p><strong>Mito 3: "Clientes jurídicos são diferentes"</strong></p>
+                        <p>Todos os clientes, incluindo os jurídicos, tomam decisões baseadas em emoção e justificam com lógica. Eles precisam sentir confiança, segurança e clareza antes de contratar.</p>
+                        
+                        <p><strong>Mito 4: "Vender é sobre falar bem"</strong></p>
+                        <p>Vendas eficazes são 80% escuta ativa e 20% comunicação. Seu trabalho é fazer as perguntas certas para entender o problema, não apenas apresentar soluções prontas.</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>🚀 Ação Imediata</h4>
+                        <p>Identifique qual desses mitos mais ressoa com você. Escreva uma nova crença para substituí-la. Por exemplo: "Vender é antiético" pode se tornar "Vender de forma ética é como educar clientes sobre como posso ajudá-los".</p>
+                    </div>
+                `
+            },
+            3: {
+                title: "O Processo de Vendas Jurídicas",
+                content: `
+                    <h3>As 5 Etapas do Processo de Vendas Jurídicas</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Vendas jurídicas eficazes seguem um processo estruturado. Conhecer cada etapa aumenta drasticamente suas chances de sucesso:</p>
+                        
+                        <p><strong>1. Prospecção</strong></p>
+                        <p>Identificar potenciais clientes que possam precisar dos seus serviços. Fontes: indicações, rede de contatos, conteúdo educativo, presença online.</p>
+                        
+                        <p><strong>2. Qualificação</strong></p>
+                        <p>Determinar se o lead tem: necessidade real, capacidade de pagar, urgência e fit com sua expertise. Não gaste tempo com clientes que não são adequados.</p>
+                        
+                        <p><strong>3. Consulta</strong></p>
+                        <p>A reunião inicial onde você: escuta ativamente, diagnostica o problema, estabelece credibilidade e determina se pode ajudar.</p>
+                        
+                        <p><strong>4. Proposta</strong></p>
+                        <p>Apresentação clara da solução, benefícios, investimento e próximos passos. Foque no valor, não apenas no preço.</p>
+                        
+                        <p><strong>5. Fechamento</strong></p>
+                        <p>Obter o acordo formal e iniciar o trabalho. Inclui lidar com objeções comuns de forma profissional.</p>
+                        
+                        <p>Cada etapa tem técnicas específicas que aprenderemos ao longo deste curso.</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>📊 Métrica Importante</h4>
+                        <p>Acompanhe sua taxa de conversação em cada etapa. Por exemplo: quantas consultas se tornam propostas? Quantas propostas se tornam clientes? Isso revela onde melhorar no processo.</p>
+                    </div>
+                `
+            },
+            4: {
+                title: "Linguagem Jurídica vs. Linguagem Comercial",
+                content: `
+                    <h3>Traduzindo Juridiquês para Linguagem de Valor</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Advogados são treinados para precisão técnica, mas clientes precisam de clareza e relevância. A tradução é essencial:</p>
+                        
+                        <p><strong>O que evitar:</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Jargões jurídicos desnecessários</li>
+                            <li>Explicações excessivamente técnicas</li>
+                            <li>Foco em processos em vez de resultados</li>
+                            <li>Linguagem passiva e impessoal</li>
+                        </ul>
+                        
+                        <p><strong>Como traduzir:</strong></p>
+                        
+                        <p>Em vez de: "Iremos proceder com a interposição de recurso extraordinário"</p>
+                        <p>Diga: "Vamos apelar para um tribunal superior, que tem poder para revisar decisões importantes. Isso nos dá uma nova chance de vencer."</p>
+                        
+                        <p>Em vez de: "O contrato prevê cláusula resolutiva expressa"</p>
+                        <p>Diga: "O contrato permite que você termine o acordo se a outra parte não cumprir suas obrigações. É sua proteção."</p>
+                        
+                        <p><strong>Benefício vs. Característica:</strong></p>
+                        <p>Clientes não compram características (o que você faz), compram benefícios (o que isso significa para eles).</p>
+                        
+                        <p>Característica: "Farei uma petição inicial detalhada"</p>
+                        <p>Benefício: "Vou preparar todos os documentos necessários para iniciar seu caso com força total, economizando seu tempo e evitando erros que poderiam atrasar o processo."</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>🎯 Exercício Prático</h4>
+                        <p>Escolha três termos jurídicos que você usa frequentemente. Reescreva-os em linguagem que um cliente não-jurista entenderia imediatamente. Pratique essa tradução até que se torne natural.</p>
+                    </div>
+                `
+            },
+            5: {
+                title: "Escuta Ativa no Contexto Jurídico",
+                content: `
+                    <h3>Escuta Ativa: A Habilidade Mais Poderosa em Vendas Jurídicas</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Escuta ativa vai além de ouvir palavras. É sobre compreender necessidades, emoções e motivações não expressas.</p>
+                        
+                        <p><strong>Técnicas de escuta ativa para advogados:</strong></p>
+                        
+                        <p><strong>1. Parafrasear</strong></p>
+                        <p>Repita o que o cliente disse com suas próprias palavras para confirmar entendimento.</p>
+                        <p>Cliente: "Estou preocupado com o custo deste processo."</p>
+                        <p>Advogado: "Entendo. Você quer garantir que o investimento valerá a pena considerando as incertezas do processo."</p>
+                        
+                        <p><strong>2. Refletir sentimentos</strong></p>
+                        <p>Identifique e valide as emoções por trás das palavras.</p>
+                        <p>"Parece que essa situação tem sido muito frustrante para você."</p>
+                        
+                        <p><strong>3. Perguntas abertas</strong></p>
+                        <p>Use questões que não possam ser respondidas com "sim" ou "não".</p>
+                        <p>"Como essa situação está afetando seu negócio?"</p>
+                        <p>"O que seria um resultado ideal para você?"</p>
+                        
+                        <p><strong>4. Silêncio estratégico</strong></p>
+                        <p>Após fazer uma pergunta importante, fique em silêncio. Dê tempo ao cliente para pensar e responder completamente.</p>
+                        
+                        <p><strong>5. Resumo periódico</strong></p>
+                        <p>A cada 10-15 minutos, resuma os pontos principais. "Até agora entendi que..."</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>👂 Dica de Ouro</h4>
+                        <p>Na próxima consulta, tente falar apenas 30% do tempo e ouvir 70%. Anote depois: que informações novas você descobriu? Como o cliente reagiu a ter mais espaço para falar?</p>
+                    </div>
+                `
+            },
+            6: {
+                title: "Storytelling Jurídico",
+                content: `
+                    <h3>Storytelling Jurídico: Casos que Conectam e Convertem</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Histórias são 22 vezes mais memoráveis que fatos sozinhos. No contexto jurídico (respeitando a confidencialidade), storytelling é uma ferramenta poderosa para:</p>
+                        
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Demonstrar expertise sem parecer arrogante</li>
+                            <li>Tornar conceitos abstratos concretos e compreensíveis</li>
+                            <li>Criar conexão emocional com o cliente</li>
+                            <li>Ilustrar como você resolve problemas similares</li>
+                        </ul>
+                        
+                        <p><strong>Estrutura de uma história jurídica eficaz:</strong></p>
+                        
+                        <p><strong>1. Contexto (sem detalhes identificadores)</strong></p>
+                        <p>"Recentemente trabalhei com um empresário em situação similar..."</p>
+                        
+                        <p><strong>2. Desafio/Problema</strong></p>
+                        <p>"Ele enfrentava [problema similar] que estava afetando [consequência específica]."</p>
+                        
+                        <p><strong>3. Ação</strong></p>
+                        <p>"Implementamos [estratégia específica] que envolveu [passos claros]."</p>
+                        
+                        <p><strong>4. Resultado</strong></p>
+                        <p>"No final, conseguimos [resultado mensurável] e ele pôde [benefício para vida/negócio]."</p>
+                        
+                        <p><strong>5. Moral/Lição</strong></p>
+                        <p>"O que aprendemos foi que [insight aplicável ao caso atual]."</p>
+                        
+                        <p><strong>Exemplo (para direito trabalhista):</strong></p>
+                        <p>"Um restaurante estava sendo processado por um ex-funcionário alegando horas extras não pagas. Analisamos os registros de ponto e descobrimos inconsistências. Negociamos um acordo que representou 60% menos do que inicialmente exigido, e implementamos um novo sistema de controle de jornada que evitou problemas futuros."</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>📖 Prepare Suas Histórias</h4>
+                        <p>Crie um "banco de histórias" para suas áreas de atuação. Para cada tipo de caso comum, tenha 2-3 histórias (com finais diferentes) que ilustrem como você ajuda clientes. Pratique contá-las até soar natural.</p>
+                    </div>
+                `
+            },
+            7: {
+                title: "Estratégias de Prospecção para Advogados",
+                content: `
+                    <h3>Encontrando Clientes Ideais de Forma Ética e Eficaz</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Prospecção não é sobre quantidade, mas sobre qualidade. Foco em encontrar os clientes certos, não qualquer cliente.</p>
+                        
+                        <p><strong>Estratégias de prospecção para advogados:</strong></p>
+                        
+                        <p><strong>1. Network estratégico (a mais eficaz)</strong></p>
+                        <p>Identifique quem já lida com seus clientes ideais: contadores, consultores, empresários de outros setores. Ofereça valor primeiro - eduque sobre questões jurídicas comuns em seus negócios.</p>
+                        
+                        <p><strong>2. Conteúdo educativo</strong></p>
+                        <p>Crie artigos, vídeos ou posts sobre problemas jurídicos comuns. Um cliente que já aprendeu com você tem muito mais probabilidade de contratar você.</p>
+                        
+                        <p><strong>3. Palestras e workshops</strong></p>
+                        <p>Ofereça palestras gratuitas para associações comerciais, incubadoras ou grupos de empresários. Você se posiciona como especialista enquanto conhece potenciais clientes.</p>
+                        
+                        <p><strong>4. Parcerias complementares</strong></p>
+                        <p>Advogados de outras áreas que não competem com você podem ser excelentes fontes de indicação. Um advogado trabalhista pode indicar clientes para um societário, e vice-versa.</p>
+                        
+                        <p><strong>5. Follow-up sistemático</strong></p>
+                        <p>Mantenha contato regular (não intrusivo) com seu network. Um email bimestral com insights jurídicos mantém você "top of mind".</p>
+                        
+                        <p><strong>O que NÃO fazer:</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Cold calling agressivo</li>
+                            <li>Spam email</li>
+                            <li>Promessas irreais de resultados</li>
+                            <li>Desrespeitar regras da OAB sobre publicidade</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>📅 Plano de Ação</h4>
+                        <p>Esta semana: 1) Liste 5 pessoas do seu network que podem se tornar fontes de indicação. 2) Entre em contato com cada uma oferecendo algo de valor (um artigo útil, uma introdução). 3) Agende um café virtual para fortalecer o relacionamento.</p>
+                    </div>
+                `
+            },
+            8: {
+                title: "A Primeira Ligação que Converte",
+                content: `
+                    <h3>Roteiro para a Ligação Inicial que Gera Consultas</h3>
+                    
+                    <div class="lesson-text">
+                        <p>A primeira ligação é uma micro-consulta. Seu objetivo não é fechar, mas qualificar e marcar uma consulta aprofundada.</p>
+                        
+                        <p><strong>Roteiro de 5 minutos para a ligação inicial:</strong></p>
+                        
+                        <p><strong>Minuto 1: Abertura e conexão (0:00-1:00)</strong></p>
+                        <p>"Olá [Nome], sou [Seu Nome] da [Seu Escritório]. O [Quem indicou] sugeriu que conversássemos. Você tem 5 minutos agora?"</p>
+                        
+                        <p><strong>Minuto 2: Qualificação (1:00-3:00)</strong></p>
+                        <p>"Para eu entender se posso ajudar, pode me contar brevemente sobre [Situação]?"</p>
+                        <p>Ouça ativamente. Faça 1-2 perguntas de clarificação.</p>
+                        
+                        <p><strong>Minuto 3: Demonstração de valor (3:00-4:00)</strong></p>
+                        <p>"Com base no que você compartilhou, já trabalhei com situações similares onde [Breve exemplo relevante]. Normalmente exploramos [2-3 aspectos importantes]."</p>
+                        
+                        <p><strong>Minuto 4: Proposta de próxima etapa (4:00-5:00)</strong></p>
+                        <p>"Para analisar seu caso adequadamente, precisaríamos de uma conversa mais detalhada de 30-45 minutos. Nela, eu [O que você fará na consulta]. Que dia e horário funcionaria para você?"</p>
+                        
+                        <p><strong>Minuto 5: Confirmação e encerramento (5:00+)</strong></p>
+                        <p>"Perfeito, marquei para [data/horário]. Enviarei um convite por email com o link da videoconferência. Precisa de alguma informação adicional antes?"</p>
+                        
+                        <p><strong>Objeções comuns e respostas:</strong></p>
+                        <p>"Não tenho tempo agora" → "Entendo completamente. Posso te enviar um email breve com algumas informações que podem ser úteis e retomamos depois?"</p>
+                        <p>"É muito caro" → "Ainda não discutimos honorários pois primeiro preciso entender seu caso para propor uma solução adequada. Na consulta, apresentarei opções com investimentos claros."</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>📞 Prática</h4>
+                        <p>Grave-se fazendo uma ligação simulada (pode ser para um amigo). Ouça a gravação e avalie: você seguiu o roteiro? Soou natural ou robótico? Onde pode melhorar?</p>
+                    </div>
+                `
+            },
+            9: {
+                title: "Critérios de Qualificação de Clientes",
+                content: `
+                    <h3>Identificando os Clientes Certos (e Evitando os Errados)</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Nem todo cliente é um bom cliente. Qualificar evita desperdício de tempo com casos que não são adequados.</p>
+                        
+                        <p><strong>Critérios de qualificação (BANT adaptado para direito):</strong></p>
+                        
+                        <p><strong>B - Necessidade (Budget em termos de necessidade)</strong></p>
+                        <p>O cliente tem um problema real que requer assistência jurídica? É urgente? Quais as consequências de não resolver?</p>
+                        
+                        <p><strong>A - Autoridade</strong></p>
+                        <p>A pessoa com quem você fala tem autoridade para contratar? Em empresas, quem toma a decisão final?</p>
+                        
+                        <p><strong>N - Necessidade Financeira</strong></p>
+                        <p>O cliente tem capacidade de pagar pelos serviços? Isso inclui não apenas recursos, mas também disposição para investir na solução.</p>
+                        
+                        <p><strong>T - Timing</strong></p>
+                        <p>Qual o prazo para resolução? Existe urgência? Casos urgentes geralmente convertem mais rápido.</p>
+                        
+                        <p><strong>Critérios adicionais para advogados:</strong></p>
+                        
+                        <p><strong>Fit com sua expertise</strong></p>
+                        <p>O caso está dentro da sua área de atuação e nível de experiência? Casos fora da sua especialidade consomem mais tempo e geram menos resultados.</p>
+                        
+                        <p><strong>Expectativas realistas</strong></p>
+                        <p>O cliente entende os limites do que pode ser alcançado? Clientes com expectativas irreais são fonte de insatisfação, mesmo com bons resultados técnicos.</p>
+                        
+                        <p><strong>Compatibilidade pessoal</strong></p>
+                        <p>Você consegue trabalhar bem com essa pessoa? Relacionamentos jurídicos podem durar meses ou anos.</p>
+                        
+                        <p><strong>Sinais de alerta (clientes a evitar):</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Já consultou vários advogados antes</li>
+                            <li>Questiona cada aspecto dos honorários antes de entender o valor</li>
+                            <li>Tem histórico de conflito com profissionais anteriores</li>
+                            <li>Espera garantias de resultado específico</li>
+                            <li>Não é transparente com informações importantes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>✅ Lista de Verificação</h4>
+                        <p>Crie uma lista de verificação com seus critérios de qualificação. Use-a nas primeiras consultas para tomar decisões mais objetivas sobre quais casos aceitar.</p>
+                    </div>
+                `
+            },
+            10: {
+                title: "Estrutura da Proposta Vencedora",
+                content: `
+                    <h3>Propostas que Fecham: Da Apresentação à Aceitação</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Uma proposta bem estruturada aumenta drasticamente sua taxa de aceitação. É mais que um orçamento - é a materialização do valor que você oferece.</p>
+                        
+                        <p><strong>Elementos de uma proposta vencedora:</strong></p>
+                        
+                        <p><strong>1. Resumo executivo (1 página)</strong></p>
+                        <p>Visão geral do problema, solução proposta, benefícios principais e investimento. Para o tomador de decisão ocupado.</p>
+                        
+                        <p><strong>2. Entendimento do problema</strong></p>
+                        <p>Demonstre que ouviu e compreendeu. "Com base em nossa conversa, entendemos que você precisa..."</p>
+                        
+                        <p><strong>3. Solução proposta</strong></p>
+                        <p>Detalhe O QUE será feito, COMO e POR QUÊ essa abordagem. Use linguagem clara, não jurídiquês.</p>
+                        
+                        <p><strong>4. Benefícios (não apenas características)</strong></p>
+                        <p>Para cada elemento da solução, explique o benefício para o cliente:</p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>"Análise documental detalhada" → "Identificação precoce de riscos que poderiam causar prejuízos"</li>
+                            <li>"Reuniões quinzenais de atualização" → "Controle total sobre o andamento e capacidade de ajustar estratégias rapidamente"</li>
+                        </ul>
+                        
+                        <p><strong>5. Investimento (honorários)</strong></p>
+                        <p>Seja claro sobre valores, forma de cobrança (fixo, hora, contingência), e o que está incluído. Mostre o ROI (Retorno sobre Investimento) quando possível.</p>
+                        
+                        <p><strong>6. Cronograma</strong></p>
+                        <p>Etapas principais e prazos estimados. Mostra organização e gerencia expectativas.</p>
+                        
+                        <p><strong>7. Sobre você/escritório</strong></p>
+                        <p>Breve resumo de qualificações relevantes para ESTE caso. Não é seu currículo completo.</p>
+                        
+                        <p><strong>8. Próximos passos</strong></p>
+                        <p>O que acontece após a aceitação. Inclua um espaço para assinatura se for proposta formal.</p>
+                        
+                        <p><strong>Formato ideal:</strong></p>
+                        <p>PDF profissional, 3-5 páginas máximo. Use design limpo, logo, e formatação que facilite a leitura.</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>📋 Template</h4>
+                        <p>Crie um template de proposta que você pode personalizar para cada cliente. Ter uma estrutura consistente economiza tempo e garante que você não esqueça elementos importantes.</p>
+                    </div>
+                `
+            },
+            11: {
+                title: "Lidando com Objeções Comuns",
+                content: `
+                    <h3>Transformando Objeções em Oportunidades</h3>
+                    
+                    <div class="lesson-text">
+                        <p>Objeções não são rejeições - são pedidos de mais informações ou garantias. Lidar bem com elas é uma habilidade que pode ser aprendida.</p>
+                        
+                        <p><strong>Fórmula LAER para lidar com objeções:</strong></p>
+                        
+                        <p><strong>L - Listen (Ouvir)</strong></p>
+                        <p>Deixe o cliente expressar completamente a objeção. Não interrompa.</p>
+                        
+                        <p><strong>A - Acknowledge (Reconhecer)</strong></p>
+                        <p>Valide a preocupação. "Entendo perfeitamente sua preocupação com..."</p>
+                        
+                        <p><strong>E - Explore (Explorar)</strong></p>
+                        <p>Descubra a causa raiz. "Para eu entender melhor, o que especificamente te preocupa sobre...?"</p>
+                        
+                        <p><strong>R - Respond (Responder)</strong></p>
+                        <p>Forneça informação, contexto ou alternativa.</p>
+                        
+                        <p><strong>Objeções mais comuns e respostas sugeridas:</strong></p>
+                        
+                        <p><strong>"Está muito caro"</strong></p>
+                        <p>Explore o significado: "Quando você diz 'caro', o que especificamente te preocupa? É o valor total, o pagamento antecipado, ou a relação com o possível resultado?"</p>
+                        <p>Depois: "Vamos analisar o retorno deste investimento. Se conseguirmos [objetivo], isso representaria [valor/benefício]. O investimento é X% desse valor."</p>
+                        
+                        <p><strong>"Preciso pensar"</strong></p>
+                        <p>"Claro, é uma decisão importante. Para ajudar seu processo de decisão, que informações ou garantias adicionais você gostaria de ter?"</p>
+                        <p>Ou: "Entendo. Enquanto pensa, posso sugerir que [próxima pequena ação] para manter o momentum?"</p>
+                        
+                        <p><strong>"Já tenho um advogado"</strong></p>
+                        <p>"Excelente, é importante ter suporte jurídico. Posso perguntar como tem sido a experiência até agora?"</p>
+                        <p>"Mesmo que continue com seu atual advogado, posso oferecer uma segunda opinião sobre [aspecto específico] sem custo?"</p>
+                        
+                        <p><strong>"Não tenho tempo agora"</strong></p>
+                        <p>"Entendo que tempo é um recurso escasso. Justamente por isso, resolver isso agora pode economizar muito mais tempo no futuro. Podemos agendar uma breve conversa em um horário mais conveniente?"</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>🗂️ Banco de Respostas</h4>
+                        <p>Crie um documento com as objeções que você mais ouve e as melhores respostas. Atualize regularmente com o que funciona. Pratique as respostas até que soem naturais, não decoradas.</p>
+                    </div>
+                `
+            },
+            12: {
+                title: "Pós-Venda e Fidelização",
+                content: `
+                    <h3>Transformando Clientes em Promotores do Seu Escritório</h3>
+                    
+                    <div class="lesson-text">
+                        <p>O trabalho não termina quando o caso fecha. Pós-venda excelente transforma clientes satisfeitos em fontes de indicação.</p>
+                        
+                        <p><strong>Estratégias de pós-venda para advogados:</strong></p>
+                        
+                        <p><strong>1. Entrega além do esperado</strong></p>
+                        <p>Surpreenda positivamente: entregue antes do prazo, inclua um resumo executivo não solicitado, faça uma ligação de follow-up duas semanas após o encerramento.</p>
+                        
+                        <p><strong>2. Sistema de feedback</strong></p>
+                        <p>Após encerrar o caso, peça feedback específico: "O que mais valorizou no nosso trabalho? O que poderíamos melhorar?" Use para aprimorar seus serviços.</p>
+                        
+                        <p><strong>3. Comunicação contínua (não intrusiva)</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Newsletter bimestral com dicas jurídicas relevantes</li>
+                            <li>Cartão de aniversário personalizado</li>
+                            <li>Email quando uma lei relevante para o negócio deles muda</li>
+                            <li>Convite para eventos ou webinars do escritório</li>
+                        </ul>
+                        
+                        <p><strong>4. Programa de indicações</strong></p>
+                        <p>Crie um sistema para reconhecer e recompensar indicações. Pode ser um agradecimento personalizado, um jantar, ou um desconto em serviços futuros.</p>
+                        
+                        <p><strong>5. Reuniões de revisão anual</strong></p>
+                        <p>Para clientes empresariais, ofereça uma reunião anual gratuita para revisar contratos, conformidade e identificar riscos preventivamente.</p>
+                        
+                        <p><strong>6. Presença em momentos importantes</strong></p>
+                        <p>Parabenize por conquistas do negócio (novo escritório, expansão, prêmios). Mostre que você está acompanhando o sucesso deles.</p>
+                        
+                        <p><strong>Métrica chave: Net Promoter Score (NPS)</strong></p>
+                        <p>Pergunte: "De 0 a 10, quão provável você estaria de nos recomendar a um colega ou amigo?"</p>
+                        <p>Promotores (9-10): Indicam ativamente</p>
+                        <p>Neutros (7-8): Satisfeitos, mas não ativos</p>
+                        <p>Detratores (0-6): Podem falar mal</p>
+                        <p>Foque em converter neutros em promotores e resolver problemas de detratores.</p>
+                    </div>
+                    
+                    <div class="lesson-tips">
+                        <h4>📊 Sistema de Fidelização</h4>
+                        <p>Crie um checklist de pós-venda para cada cliente. Inclua: 1) Follow-up 2 semanas após encerramento, 2) Adicionar à newsletter, 3) Agendar revisão anual, 4) Marcar data para pedir feedback formal, 5) Definir lembretes para datas importantes (aniversário da empresa, etc.).</p>
+                    </div>
+                `
+            }
+        };
+
+        // Dados do curso
+        const courseData = {
+            title: "Domine as Vendas Jurídicas",
+            modules: [
+                {
+                    id: 1,
+                    title: "Fundamentos das Vendas Jurídicas",
+                    description: "Entenda por que advogados precisam dominar vendas e como aplicar técnicas éticas no contexto jurídico.",
+                    lessons: [
+                        { id: 1, title: "Por que Advogados Precisam Vender", description: "A diferença entre vendas éticas e antiéticas no direito.", duration: "10 min" },
+                        { id: 2, title: "Mitos sobre Vendas no Direito", description: "Desconstruindo crenças limitantes sobre vendas jurídicas.", duration: "12 min" },
+                        { id: 3, title: "O Processo de Vendas Jurídicas", description: "As 5 etapas do processo de vendas adaptadas ao contexto jurídico.", duration: "15 min" }
+                    ],
+                    quiz: [
+                        {
+                            question: "Qual a principal diferença entre vendas éticas e antiéticas para advogados?",
+                            options: [
+                                "Vendas éticas focam nas necessidades do cliente, enquanto as antiéticas priorizam apenas o lucro",
+                                "Não há diferença, toda venda é antiética para advogados",
+                                "Vendas éticas usam técnicas de persuasão, enquanto antiéticas usam informações falsas",
+                                "Vendas éticas só ocorrem quando o cliente já conhece o advogado"
+                            ],
+                            correct: 0,
+                            feedback: "Correto! Vendas éticas focam em entender e resolver as necessidades do cliente, enquanto vendas antiéticas priorizam apenas o lucro, muitas vezes através de promessas irreais."
+                        },
+                        {
+                            question: "Qual é o maior mito sobre vendas no contexto jurídico?",
+                            options: [
+                                "Que advogados não precisam vender",
+                                "Que clientes jurídicos são diferentes de outros clientes",
+                                "Que vender é antiético para advogados",
+                                "Que técnicas de vendas não funcionam em serviços jurídicos"
+                            ],
+                            correct: 2,
+                            feedback: "Correto! O maior mito é que vender é antiético para advogados. Na verdade, vender serviços jurídicos de forma ética é essencial para o sucesso do escritório."
+                        },
+                        {
+                            question: "Qual a primeira etapa do processo de vendas jurídicas?",
+                            options: [
+                                "Fechamento",
+                                "Prospecção",
+                                "Apresentação",
+                                "Qualificação"
+                            ],
+                            correct: 1,
+                            feedback: "Correto! A prospecção é a primeira etapa, onde identificamos potenciais clientes que possam precisar de nossos serviços."
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Comunicação Persuasiva para Advogados",
+                    description: "Aprenda a se comunicar com clientes potenciais de forma clara, confiante e persuasiva.",
+                    lessons: [
+                        { id: 4, title: "Linguagem Jurídica vs. Linguagem Comercial", description: "Como traduzir termos jurídicos complexos em benefícios claros.", duration: "14 min" },
+                        { id: 5, title: "Escuta Ativa no Contexto Jurídico", description: "Técnicas para entender verdadeiramente as necessidades do cliente.", duration: "18 min" },
+                        { id: 6, title: "Storytelling Jurídico", description: "Como usar casos anteriores para demonstrar expertise e construir confiança.", duration: "16 min" }
+                    ],
+                    quiz: [
+                        {
+                            question: "Por que é importante evitar jargões jurídicos ao conversar com clientes?",
+                            options: [
+                                "Porque clientes não entendem e se sentem intimidados",
+                                "Porque jargões são proibidos pelo código de ética",
+                                "Porque diminui o valor percebido dos serviços",
+                                "Porque torna a conversa mais longa do que necessário"
+                            ],
+                            correct: 0,
+                            feedback: "Correto! Jargões jurídicos intimidam os clientes e criam barreiras de comunicação. É essencial traduzir conceitos complexos em linguagem acessível."
+                        },
+                        {
+                            question: "Qual técnica de escuta ativa é mais eficaz em vendas jurídicas?",
+                            options: [
+                                "Parafrasear o que o cliente disse para confirmar entendimento",
+                                "Ficar em silêncio total durante a fala do cliente",
+                                "Anotar tudo o que o cliente diz",
+                                "Interromper para fazer perguntas clarificadoras"
+                            ],
+                            correct: 0,
+                            feedback: "Correto! Parafrasear o que o cliente disse demonstra que você está realmente ouvindo e entendendo suas necessidades, criando uma conexão mais forte."
+                        },
+                        {
+                            question: "Como o storytelling jurídico ajuda no processo de vendas?",
+                            options: [
+                                "Torna a conversa mais divertida",
+                                "Diminui o tempo da reunião",
+                                "Demonstra expertise e constrói confiança",
+                                "Permite cobrar honorários mais altos"
+                            ],
+                            correct: 2,
+                            feedback: "Correto! Storytelling jurídico (respeitando a confidencialidade) demonstra sua experiência prática e ajuda o cliente a visualizar como você pode resolver problemas similares."
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "O Primeiro Contato e Qualificação",
+                    description: "Técnicas para transformar leads em reuniões produtivas e qualificar clientes potenciais.",
+                    lessons: [
+                        { id: 7, title: "Estratégias de Prospecção para Advogados", description: "Como encontrar clientes potenciais de forma ética e eficaz.", duration: "20 min" },
+                        { id: 8, title: "A Primeira Ligação que Converte", description: "Roteiro para uma ligação inicial que gera interesse e marca uma consulta.", duration: "22 min" },
+                        { id: 9, title: "Critérios de Qualificação de Clientes", description: "Como identificar quais clientes têm maior probabilidade de fechar.", duration: "18 min" }
+                    ],
+                    quiz: [
+                        {
+                            question: "Qual a forma mais eficaz de prospecção para advogados especializados?",
+                            options: [
+                                "Cold calling aleatório",
+                                "Network estratégico e indicações",
+                                "Propaganda em rádio e TV",
+                                "Panfletagem em fóruns"
+                            ],
+                            correct: 1,
+                            feedback: "Correto! Network estratégico e indicações são as formas mais eficazes, pois partem de uma base de confiança já estabelecida."
+                        },
+                        {
+                            question: "Qual o objetivo principal da primeira ligação para um advogado?",
+                            options: [
+                                "Fechar o contrato na ligação",
+                                "Explicar todos os detalhes jurídicos",
+                                "Marcar uma consulta presencial ou online",
+                                "Enviar uma proposta por email"
+                            ],
+                            correct: 2,
+                            feedback: "Correto! O objetivo principal é marcar uma consulta onde você poderá entender melhor o caso e demonstrar seu valor."
+                        },
+                        {
+                            question: "Qual NÃO é um critério importante para qualificar um cliente potencial?",
+                            options: [
+                                "Capacidade financeira de pagar pelos serviços",
+                                "Urgência e necessidade real do serviço",
+                                "Compatibilidade com sua área de atuação",
+                                "Quantos advogados já consultou antes"
+                            ],
+                            correct: 3,
+                            feedback: "Correto! O número de advogados consultados antes não é um critério relevante. O importante é a necessidade atual, capacidade de pagamento e fit com sua expertise."
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Fechamento e Pós-Venda",
+                    description: "Como apresentar propostas que fecham e transformar clientes em promotores do seu escritório.",
+                    lessons: [
+                        { id: 10, title: "Estrutura da Proposta Vencedora", description: "Como formatar propostas que destacam valor, não apenas preço.", duration: "25 min" },
+                        { id: 11, title: "Lidando com Objeções Comuns", description: "Respostas preparadas para objeções como 'está muito caro'.", duration: "20 min" },
+                        { id: 12, title: "Pós-Venda e Fidelização", description: "Estratégias para manter clientes satisfeitos e transformá-los em fontes de indicação.", duration: "22 min" }
+                    ],
+                    quiz: [
+                        {
+                            question: "Qual elemento é MAIS importante em uma proposta jurídica?",
+                            options: [
+                                "O valor total dos honorários",
+                                "A clareza sobre os benefícios para o cliente",
+                                "A quantidade de páginas",
+                                "O uso de linguagem jurídica complexa"
+                            ],
+                            correct: 1,
+                            feedback: "Correto! A clareza sobre os benefícios é mais importante que o preço. O cliente precisa entender o valor que receberá pelo investimento."
+                        },
+                        {
+                            question: "Como lidar com a objeção 'está muito caro'?",
+                            options: [
+                                "Reduzir imediatamente o preço",
+                                "Explorar o que 'caro' significa para o cliente",
+                                "Desistir do cliente",
+                                "Comparar com preços de outros advogados"
+                            ],
+                            correct: 1,
+                            feedback: "Correto! Explore o que 'caro' significa. Muitas vezes, o cliente não entendeu o valor completo ou tem preocupações específicas que podem ser abordadas."
+                        },
+                        {
+                            question: "Qual estratégia de pós-venda aumenta indicações?",
+                            options: [
+                                "Cobrar antecipadamente por novos serviços",
+                                "Manter contato regular e oferecer valor contínuo",
+                                "Só entrar em contato quando precisar de algo",
+                                "Enviar mensagens automáticas genéricas"
+                            ],
+                            correct: 1,
+                            feedback: "Correto! Manter contato regular e oferecer valor contínuo (como atualizações jurídicas relevantes) mantém você na mente do cliente e aumenta indicações."
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Estado da aplicação
+        const state = {
+            completedLessons: JSON.parse(localStorage.getItem('advEasyCompletedLessons')) || [],
+            quizResults: JSON.parse(localStorage.getItem('advEasyQuizResults')) || {},
+            currentModule: parseInt(localStorage.getItem('advEasyCurrentModule')) || 1,
+            currentQuiz: null,
+            currentLessonContent: null,
+            quizAttempts: JSON.parse(localStorage.getItem('advEasyQuizAttempts')) || {}
+        };
+
+        // Inicialização da aplicação
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            renderModules();
+            updateProgress();
+            setupEventListeners();
+        });
+
+        function initializeApp() {
+            // Inicializar estado se for a primeira visita
+            if (!localStorage.getItem('advEasyCompletedLessons')) {
+                localStorage.setItem('advEasyCompletedLessons', JSON.stringify([]));
+                localStorage.setItem('advEasyQuizResults', JSON.stringify({}));
+                localStorage.setItem('advEasyCurrentModule', '1');
+                localStorage.setItem('advEasyQuizAttempts', JSON.stringify({}));
+            }
+            
+            // CORREÇÃO: Garantir que o módulo atual seja o primeiro não concluído
+            updateCurrentModule();
+        }
+
+        function updateCurrentModule() {
+            // Encontrar o primeiro módulo não concluído
+            for (let i = 1; i <= courseData.modules.length; i++) {
+                if (!isModuleCompleted(i)) {
+                    if (state.currentModule !== i) {
+                        state.currentModule = i;
+                        localStorage.setItem('advEasyCurrentModule', i.toString());
+                    }
+                    break;
+                }
+            }
+            
+            // Se todos os módulos estiverem concluídos, manter no último
+            if (state.currentModule > courseData.modules.length) {
+                state.currentModule = courseData.modules.length;
+                localStorage.setItem('advEasyCurrentModule', state.currentModule.toString());
+            }
+        }
+
+        function renderModules() {
+            const modulesList = document.getElementById('modules-list');
+            modulesList.innerHTML = '';
+            
+            courseData.modules.forEach(module => {
+                const moduleElement = document.createElement('div');
+                moduleElement.className = `module ${getModuleStatus(module.id)}`;
+                moduleElement.id = `module-${module.id}`;
+                
+                const moduleLessons = module.lessons.map(lesson => lesson.id);
+                const completedLessons = moduleLessons.filter(id => state.completedLessons.includes(id));
+                
+                moduleElement.innerHTML = `
+                    <div class="module-header" onclick="toggleModule(${module.id})">
+                        <h3>
+                            <span class="module-icon">${module.id}</span>
+                            <span>Módulo ${module.id}: ${module.title}</span>
+                        </h3>
+                        <div class="module-status ${getModuleStatusClass(module.id)}">
+                            ${getModuleStatusText(module.id, completedLessons.length, module.lessons.length)}
+                        </div>
+                    </div>
+                    <div class="module-content" id="module-content-${module.id}">
+                        <p class="module-description">${module.description}</p>
+                        
+                        <div class="lessons-list">
+                            ${module.lessons.map(lesson => `
+                                <div class="lesson ${state.completedLessons.includes(lesson.id) ? 'completed' : ''}" id="lesson-${lesson.id}">
+                                    <div class="lesson-header" onclick="showLessonContent(${lesson.id})">
+                                        <h4>
+                                            <span class="lesson-check">${state.completedLessons.includes(lesson.id) ? '✓' : lesson.id}</span>
+                                            <span>${lesson.title}</span>
+                                        </h4>
+                                        <div class="lesson-actions">
+                                            ${state.completedLessons.includes(lesson.id) 
+                                                ? '<span class="lesson-completed">✓ Concluída</span>' 
+                                                : `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); completeLesson(${lesson.id}, ${module.id})" ${isLessonAvailable(lesson.id, module.id) ? '' : 'disabled'}>Concluir Aula</button>`}
+                                        </div>
+                                    </div>
+                                    <p class="lesson-description">${lesson.description}</p>
+                                    <div class="lesson-meta">
+                                        <span>Duração: ${lesson.duration}</span>
+                                        <span>${getLessonCompletionStatus(lesson.id)}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <!-- Área para exibir conteúdo da aula -->
+                        <div id="lesson-content-${module.id}" class="lesson-content"></div>
+                        
+                        ${!isModuleCompleted(module.id) ? `
+                            <div class="module-quiz-prompt">
+                                <p><strong>Complete todas as aulas para desbloquear o questionário do módulo.</strong></p>
+                                ${areAllLessonsCompleted(module.id) 
+                                    ? `<button class="btn btn-secondary" onclick="startQuiz(${module.id})">Iniciar Questionário</button>` 
+                                    : `<button class="btn btn-secondary" disabled>Complete as aulas para iniciar o questionário</button>`}
+                            </div>
+                        ` : `
+                            <div class="module-completed-message" style="background-color: rgba(76, 175, 80, 0.1); padding: 1rem; border-radius: var(--radius); text-align: center; margin-top: 1rem;">
+                                <p style="color: var(--success); font-weight: 600;">✓ Módulo concluído com sucesso!</p>
+                                ${module.id < courseData.modules.length ? `<p>Você já pode acessar o Módulo ${module.id + 1}.</p>` : '<p>Parabéns! Você completou todo o curso.</p>'}
+                            </div>
+                        `}
+                    </div>
+                `;
+                
+                modulesList.appendChild(moduleElement);
+                
+                // Expandir módulo atual automaticamente
+                if (module.id === state.currentModule) {
+                    setTimeout(() => toggleModule(module.id), 300);
+                }
+            });
+        }
+
+        function showLessonContent(lessonId) {
+            // Fechar conteúdo de aula anterior
+            document.querySelectorAll('.lesson-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Mostrar conteúdo da aula clicada
+            const moduleId = getModuleByLessonId(lessonId);
+            const lessonContentElement = document.getElementById(`lesson-content-${moduleId}`);
+            
+            if (lessonsContent[lessonId]) {
+                lessonContentElement.innerHTML = lessonsContent[lessonId].content;
+                lessonContentElement.classList.add('active');
+                lessonContentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                state.currentLessonContent = lessonId;
+            }
+        }
+
+        function getModuleByLessonId(lessonId) {
+            for (const module of courseData.modules) {
+                for (const lesson of module.lessons) {
+                    if (lesson.id === lessonId) {
+                        return module.id;
+                    }
+                }
+            }
+            return 1;
+        }
+
+        function toggleModule(moduleId) {
+            const moduleContent = document.getElementById(`module-content-${moduleId}`);
+            const isExpanded = moduleContent.classList.contains('expanded');
+            
+            // Fechar todos os módulos
+            document.querySelectorAll('.module-content').forEach(content => {
+                content.classList.remove('expanded');
+            });
+            
+            // Fechar conteúdo de aula
+            document.querySelectorAll('.lesson-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Abrir o módulo clicado se não estava expandido
+            if (!isExpanded) {
+                moduleContent.classList.add('expanded');
+                document.getElementById(`module-${moduleId}`).classList.add('current');
+                
+                // Remover destaque dos outros módulos
+                document.querySelectorAll('.module').forEach(module => {
+                    if (module.id !== `module-${moduleId}`) {
+                        module.classList.remove('current');
+                    }
+                });
+            }
+        }
+
+        function getLessonCompletionStatus(lessonId) {
+            return state.completedLessons.includes(lessonId) ? 'Concluída' : 'Não iniciada';
+        }
+
+        function getModuleStatus(moduleId) {
+            // CORREÇÃO: Verifica se o módulo está concluído corretamente
+            if (isModuleCompleted(moduleId)) return 'completed';
+            if (moduleId === state.currentModule) return 'current';
+            return 'not-started';
+        }
+
+        function getModuleStatusClass(moduleId) {
+            if (isModuleCompleted(moduleId)) return 'status-completed';
+            if (moduleId === state.currentModule) return 'status-current';
+            return 'status-not-started';
+        }
+
+        function getModuleStatusText(moduleId, completed, total) {
+            if (isModuleCompleted(moduleId)) return 'Concluído';
+            if (moduleId === state.currentModule) return 'Em andamento';
+            return `${completed}/${total} aulas`;
+        }
+
+        function isLessonAvailable(lessonId, moduleId) {
+            // CORREÇÃO: Permite acesso a todas as aulas do módulo atual e anteriores
+            if (moduleId < state.currentModule) return true; // Módulos anteriores totalmente liberados
+            if (moduleId > state.currentModule) return false; // Módulos futuros bloqueados
+            
+            // Para o módulo atual: verificar se todas as aulas anteriores foram concluídas
+            const module = courseData.modules.find(m => m.id === moduleId);
+            const lessonIndex = module.lessons.findIndex(lesson => lesson.id === lessonId);
+            
+            if (lessonIndex === 0) return true; // Primeira aula sempre disponível
+            
+            // Verificar se todas as aulas anteriores neste módulo foram concluídas
+            for (let i = 0; i < lessonIndex; i++) {
+                if (!state.completedLessons.includes(module.lessons[i].id)) {
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        function completeLesson(lessonId, moduleId) {
+            if (!state.completedLessons.includes(lessonId)) {
+                state.completedLessons.push(lessonId);
+                localStorage.setItem('advEasyCompletedLessons', JSON.stringify(state.completedLessons));
+                
+                // Animar a aula concluída
+                const lessonElement = document.getElementById(`lesson-${lessonId}`);
+                lessonElement.classList.add('pulse');
+                lessonElement.classList.add('completed');
+                
+                // Atualizar interface
+                setTimeout(() => {
+                    renderModules();
+                    updateProgress();
+                    
+                    // Verificar se todas as aulas do módulo foram concluídas
+                    if (areAllLessonsCompleted(moduleId)) {
+                        // Mostrar botão do questionário
+                        const moduleElement = document.getElementById(`module-${moduleId}`);
+                        moduleElement.classList.add('pulse');
+                    }
+                }, 500);
+            }
+        }
+
+        function areAllLessonsCompleted(moduleId) {
+            const module = courseData.modules.find(m => m.id === moduleId);
+            const moduleLessons = module.lessons.map(lesson => lesson.id);
+            return moduleLessons.every(id => state.completedLessons.includes(id));
+        }
+
+        function isModuleCompleted(moduleId) {
+            // CORREÇÃO: Um módulo está concluído apenas se todas as aulas E o questionário foram completados
+            return areAllLessonsCompleted(moduleId) && state.quizResults[moduleId] !== undefined;
+        }
+
+        function startQuiz(moduleId) {
+            const module = courseData.modules.find(m => m.id === moduleId);
+            state.currentQuiz = moduleId;
+            
+            // Inicializar contador de tentativas se não existir
+            if (!state.quizAttempts[moduleId]) {
+                state.quizAttempts[moduleId] = 0;
+            }
+            
+            // Mostrar container do questionário
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.classList.add('active');
+            
+            // Atualizar título do questionário
+            document.getElementById('quiz-title').textContent = `Questionário: ${module.title} (Tentativa ${state.quizAttempts[moduleId] + 1})`;
+            
+            // Renderizar perguntas
+            const quizQuestions = document.getElementById('quiz-questions');
+            quizQuestions.innerHTML = '';
+            
+            module.quiz.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'quiz-question';
+                questionElement.innerHTML = `
+                    <h4>${index + 1}. ${question.question}</h4>
+                    <div class="quiz-options" id="options-${moduleId}-${index}">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="quiz-option" data-question="${index}" data-option="${optIndex}" onclick="selectAnswer(${moduleId}, ${index}, ${optIndex})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-feedback" id="feedback-${moduleId}-${index}"></div>
+                `;
+                quizQuestions.appendChild(questionElement);
+            });
+            
+            // Mostrar botões
+            document.getElementById('submit-quiz').style.display = 'block';
+            document.getElementById('retry-quiz').style.display = 'none';
+            document.getElementById('quiz-result').classList.remove('show');
+            
+            // Rolar para o questionário
+            quizContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectAnswer(moduleId, questionIndex, optionIndex) {
+            const optionsContainer = document.getElementById(`options-${moduleId}-${questionIndex}`);
+            const options = optionsContainer.querySelectorAll('.quiz-option');
+            
+            // Remover seleção anterior
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Selecionar nova opção
+            options[optionIndex].classList.add('selected');
+            
+            // Limpar feedback anterior
+            const feedbackElement = document.getElementById(`feedback-${moduleId}-${questionIndex}`);
+            feedbackElement.classList.remove('show', 'correct', 'incorrect');
+        }
+
+        function submitQuiz() {
+            const moduleId = state.currentQuiz;
+            const module = courseData.modules.find(m => m.id === moduleId);
+            let correctAnswers = 0;
+            let allAnswered = true;
+            
+            // Verificar respostas
+            module.quiz.forEach((question, index) => {
+                const optionsContainer = document.getElementById(`options-${moduleId}-${index}`);
+                const selectedOption = optionsContainer.querySelector('.quiz-option.selected');
+                const feedbackElement = document.getElementById(`feedback-${moduleId}-${index}`);
+                
+                if (selectedOption) {
+                    const selectedIndex = parseInt(selectedOption.dataset.option);
+                    
+                    if (selectedIndex === question.correct) {
+                        correctAnswers++;
+                        selectedOption.classList.add('correct');
+                        feedbackElement.textContent = question.feedback;
+                        feedbackElement.classList.add('show', 'correct');
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        // Destacar resposta correta
+                        const correctOption = optionsContainer.querySelector(`.quiz-option[data-option="${question.correct}"]`);
+                        correctOption.classList.add('correct');
+                        
+                        feedbackElement.textContent = question.feedback;
+                        feedbackElement.classList.add('show', 'incorrect');
+                    }
+                } else {
+                    allAnswered = false;
+                }
+            });
+            
+            // Verificar se todas as perguntas foram respondidas
+            if (!allAnswered) {
+                alert('Por favor, responda todas as perguntas antes de enviar.');
+                return;
+            }
+            
+            // Calcular pontuação
+            const score = Math.round((correctAnswers / module.quiz.length) * 100);
+            
+            // Incrementar contador de tentativas
+            state.quizAttempts[moduleId] = (state.quizAttempts[moduleId] || 0) + 1;
+            localStorage.setItem('advEasyQuizAttempts', JSON.stringify(state.quizAttempts));
+            
+            // Verificar se passou (pelo menos 2/3 corretas)
+            const passed = correctAnswers >= 2;
+            
+            if (passed) {
+                // Salvar resultado bem-sucedido
+                state.quizResults[moduleId] = score;
+                localStorage.setItem('advEasyQuizResults', JSON.stringify(state.quizResults));
+                
+                // CORREÇÃO: Atualizar o módulo atual para o próximo não concluído
+                updateCurrentModule();
+            }
+            
+            // Mostrar resultado
+            const resultElement = document.getElementById('quiz-result');
+            const scoreElement = document.getElementById('quiz-score');
+            const messageElement = document.getElementById('quiz-message');
+            
+            scoreElement.textContent = `${score}%`;
+            
+            if (passed) {
+                if (score >= 90) {
+                    messageElement.textContent = `Excelente! Você dominou completamente este módulo.`;
+                } else if (score >= 70) {
+                    messageElement.textContent = `Muito bom! Você passou no questionário.`;
+                } else {
+                    messageElement.textContent = `Você passou!`;
+                }
+                
+                // Verificar se completou o curso
+                const allModulesCompleted = courseData.modules.every(module => isModuleCompleted(module.id));
+                if (allModulesCompleted) {
+                    setTimeout(() => {
+                        showCompletionMessage();
+                    }, 1000);
+                }
+                
+                messageElement.style.color = 'var(--success)';
+                
+                // Esconder botão de tentar novamente
+                document.getElementById('retry-quiz').style.display = 'none';
+                document.getElementById('close-quiz').style.display = 'block';
+            } else {
+                messageElement.textContent = `Você acertou ${correctAnswers} de ${module.quiz.length}. Para passar, você precisa acertar pelo menos 2. Você pode tentar novamente quantas vezes precisar.`;
+                messageElement.style.color = 'var(--error)';
+                
+                // Mostrar botão de tentar novamente
+                document.getElementById('retry-quiz').style.display = 'block';
+                document.getElementById('close-quiz').style.display = 'none';
+            }
+            
+            // Esconder botão de enviar e mostrar resultado
+            document.getElementById('submit-quiz').style.display = 'none';
+            resultElement.classList.add('show');
+            
+            // Atualizar progresso
+            updateProgress();
+        }
+
+        function retryQuiz() {
+            const moduleId = state.currentQuiz;
+            startQuiz(moduleId);
+        }
+
+        function closeQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.classList.remove('active');
+            state.currentQuiz = null;
+            
+            // Atualizar módulos
+            renderModules();
+        }
+
+        function showCompletionMessage() {
+            const completionMessage = document.getElementById('completion-message');
+            completionMessage.classList.add('show');
+        }
+
+        function closeCompletionMessage() {
+            const completionMessage = document.getElementById('completion-message');
+            completionMessage.classList.remove('show');
+        }
+
+        function updateProgress() {
+            // Calcular progresso geral
+            const totalLessons = courseData.modules.reduce((total, module) => total + module.lessons.length, 0);
+            const completedLessons = state.completedLessons.length;
+            const completedQuizzes = Object.keys(state.quizResults).length;
+            const totalQuizzes = courseData.modules.length;
+            
+            // Calcular porcentagem (aulas valem 70%, questionários valem 30%)
+            const lessonPercentage = (completedLessons / totalLessons) * 70;
+            const quizPercentage = (completedQuizzes / totalQuizzes) * 30;
+            const totalPercentage = Math.min(Math.round(lessonPercentage + quizPercentage), 100);
+            
+            // Atualizar barra de progresso
+            document.getElementById('progress-percent').textContent = `${totalPercentage}%`;
+            document.getElementById('progress-fill').style.width = `${totalPercentage}%`;
+            document.getElementById('completed-count').textContent = `${completedLessons} de ${totalLessons} aulas concluídas`;
+            
+            // Atualizar módulo atual
+            const currentModule = courseData.modules.find(m => m.id === state.currentModule);
+            document.getElementById('current-module').textContent = currentModule ? `Módulo ${state.currentModule}: ${currentModule.title.substring(0, 20)}...` : 'Curso Concluído';
+            
+            // Atualizar estatísticas
+            document.getElementById('stat-modules').textContent = `${completedQuizzes}/${totalQuizzes}`;
+            document.getElementById('stat-lessons').textContent = `${completedLessons}/${totalLessons}`;
+            document.getElementById('stat-quizzes').textContent = `${Math.round((completedQuizzes / totalQuizzes) * 100)}%`;
+            
+            // Calcular tempo estimado (10-25 min por aula)
+            const estimatedMinutes = completedLessons * 15;
+            const hours = Math.floor(estimatedMinutes / 60);
+            const minutes = estimatedMinutes % 60;
+            document.getElementById('stat-time').textContent = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+        }
+
+        function setupEventListeners() {
+            // Botão de enviar questionário
+            document.getElementById('submit-quiz').addEventListener('click', submitQuiz);
+            
+            // Botão de tentar novamente
+            document.getElementById('retry-quiz').addEventListener('click', retryQuiz);
+            
+            // Botão de fechar questionário
+            document.getElementById('close-quiz').addEventListener('click', closeQuiz);
+            
+            // Botão de fechar mensagem de conclusão
+            document.getElementById('close-message').addEventListener('click', closeCompletionMessage);
+            
+            // Reset do curso (para testes)
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'r') {
+                    if (confirm('Deseja resetar seu progresso no curso?')) {
+                        localStorage.clear();
+                        location.reload();
+                    }
+                }
+            });
+        }
+
+        // Expor funções para o escopo global
+        window.toggleModule = toggleModule;
+        window.showLessonContent = showLessonContent;
+        window.completeLesson = completeLesson;
+        window.startQuiz = startQuiz;
+        window.selectAnswer = selectAnswer;
+        window.submitQuiz = submitQuiz;
+        window.retryQuiz = retryQuiz;
+        window.closeQuiz = closeQuiz;
+        window.closeCompletionMessage = closeCompletionMessage;
+    </script>
+</body>
+</html>
